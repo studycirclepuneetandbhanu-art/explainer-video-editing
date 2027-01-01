@@ -1,0 +1,26 @@
+# secrets
+.env*
+*.pem
+*.key
+# source footage and large/generated media
+*.mov
+*.MOV
+*.wav
+edit/*.mp4
+output/missing_frequency_reel.mp4
+edit/ov/
+edit/preview/
+edit/plan.json
+edit/gfx.json
+edit/sfx.json
+edit/l.txt
+edit/*.log
+edit/tr_*.txt
+# downloaded models, fonts, packages
+edit/asr/
+edit/dl/
+edit/fonts/
+edit/vad.onnx
+.venv/
+node_modules/
+__pycache__/

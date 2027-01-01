@@ -1,0 +1,34 @@
+=== INSTAGRAM REEL CAPTION ===
+Missing Frequency का खेल खतम! 🔥 f₁ & f₂ in under 2 minutes 😎
+
+Class 10 वालो, Statistics का ये 5 marks वाला question छोड़ना मत! 💯
+Mean = 91 दिया है, f₁ और f₂ निकालने हैं. बस ये 7 steps याद रखो 👇
+
+1️⃣ Class mark (xᵢ)
+2️⃣ dᵢ = xᵢ − a
+3️⃣ uᵢ = dᵢ ÷ h
+4️⃣ fᵢuᵢ निकालो और total करो
+5️⃣ x̄ = a + (Σfᵢuᵢ / Σfᵢ) × h
+6️⃣ f₂ = 20 ✅
+7️⃣ Total 150 से f₁ = 34 ✅
+
+📌 SAVE करो, exam से पहले काम आएगा
+🚀 SHARE करो उस दोस्त को जो Stats से डरता है 😅
+💬 Comment में बताओ: अगला question किस chapter से चाहिए?
+🔔 FOLLOW करो ऐसे और important questions के लिए
+
+#class10maths #statistics #missingfrequency #cbseclass10 #boardexam #mathstricks #stepdeviationmethod #class10boards #mathsreels #studyreels #cbse #ncertmaths #importantquestions #mathsteacher #reelsindia
+
+=== YOUTUBE SHORTS TITLE (pick one) ===
+1. Missing Frequency का खेल खतम 🔥 5 Marks पक्के! | Class 10 Statistics #shorts
+2. f₁ और f₂ ऐसे निकालो 😎 Class 10 Maths | Mean = 91 #shorts
+
+=== YOUTUBE SHORTS DESCRIPTION ===
+If the mean of the frequency distribution is 91, find the missing frequencies f₁ and f₂. Class 10 Statistics, step deviation method, full solution in Hindi + English.
+Answer: f₁ = 34, f₂ = 20 ✅
+Subscribe for more important questions 🔔
+#shorts #class10maths #statistics #cbseclass10 #boardexam #missingfrequency #maths
+
+=== PINNED COMMENT ===
+✏️ Board correction: 120–150 का class mark 135 है और 150–180 का 165. Final answer same: f₁ = 34, f₂ = 20 ✅
+बताओ, किस-किस का answer match हुआ? 👇
