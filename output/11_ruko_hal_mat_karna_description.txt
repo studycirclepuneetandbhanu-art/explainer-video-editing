@@ -1,0 +1,21 @@
+TITLE
+RUKO! Hal mat karna ✋ Ratio Trick | Linear Equations Class 10 #shorts
+
+DESCRIPTION
+Bina solve kiye batao kitne solutions honge! Class 10 Pair of Linear Equations, ratio method in Hindi + English.
+
+2x + 3y = 5 aur 6x + 9y = 10
+a₁/a₂ = b₁/b₂ ≠ c₁/c₂ → Parallel lines → No solution
+a₁/a₂ = b₁/b₂ = c₁/c₂ → Same line → Infinite solutions
+a₁/a₂ ≠ b₁/b₂ → Lines meet at one point → One solution
+
+💬 Tumhari baari: x + y = 4 aur 2x + 2y = 8 ke kitne solutions? Comment karo 👇
+Subscribe to Puneet and Bhanu Study Circle for more important questions 🔔
+Voiceover is AI-generated.
+#shorts #class10maths #linearequations #mathstricks #cbseclass10 #boardexam2027
+
+TAGS
+class 10 maths, pair of linear equations in two variables, number of solutions, ratio method, no solution, infinite solutions, unique solution, consistent and inconsistent, cbse class 10, board exam 2027, puneet and bhanu study circle
+
+PINNED COMMENT (post after some answers come in)
+Answer: Infinite solutions ✅ 1/2 = 1/2 = 4/8

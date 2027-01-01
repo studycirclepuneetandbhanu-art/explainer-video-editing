@@ -59,3 +59,7 @@ For a new video, run `vad.py` (finds speech) and `tr.py seg 0 1 hi` (transcribes
 cues and board positions, which are specific to this video.
 
 The small "Board correction" note (135 and 165) is there on purpose.
+
+## Fully animated video (no footage)
+`videos/11_ruko_hal_mat_karna/`: `L.py` is the voice script, `t3.py` records it (Supertonic 3, unpacked from npm by `unpack.py`),
+`tl.py` sets the timing, `v.html` is the animation, `shot.js` renders frames and `mix.py` makes the music and effects.
