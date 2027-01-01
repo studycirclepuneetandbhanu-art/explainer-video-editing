@@ -62,3 +62,7 @@ The small "Board correction" note (135 and 165) is there on purpose.
 
 ## Covers (thumbnails)
 `covers/data.py` has one row per video (hook, question, caption text); `python covers/render.py` writes the 1080x1920 covers to `covers/out/`.
+
+`covers/page.py` builds `covers/page.html`, a phone page with the new caption and cover for each
+reel already posted on Instagram (from `covers/reels.json`). Instagram's API cannot edit posted
+reels, so these are copied in by hand.
