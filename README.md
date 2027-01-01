@@ -59,3 +59,6 @@ For a new video, run `vad.py` (finds speech) and `tr.py seg 0 1 hi` (transcribes
 cues and board positions, which are specific to this video.
 
 The small "Board correction" note (135 and 165) is there on purpose.
+
+## Covers (thumbnails)
+`covers/data.py` has one row per video (hook, question, caption text); `python covers/render.py` writes the 1080x1920 covers to `covers/out/`.
