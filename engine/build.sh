@@ -1,5 +1,5 @@
 #!/bin/bash
-# build.sh VIDEO_DIR OUT.mp4 [JOBS]  -- full render of one video
+# [FMT=45] build.sh VIDEO_DIR OUT.mp4 [JOBS]  -- full render of one video (FMT=45: 1080x1350)
 set -e
 E=$(cd "$(dirname "$0")"; pwd); J=${3:-4}; PY=${PY:-python3}; OUT=$(realpath -m "$2"); cd "$1"
 export PYTHONPATH=$E NODE_PATH=${NODE_PATH:-$(npm root -g)}
