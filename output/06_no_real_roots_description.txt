@@ -1,0 +1,34 @@
+=== INSTAGRAM REEL CAPTION ===
+No Real Roots का सीन क्या है? 🤨 99% बच्चे यहाँ गलती करेंगे!
+
+x² − px + 1 = 0 के roots real नहीं हैं, तो p की value क्या होगी? 🤔
+
+💡 बस एक condition: D < 0
+
+(A) p > 2  (B) p < −2  (C) p = 2  (D) −2 < p < 2
+
+Range निकालने का तरीका number line के साथ देखो 👀
+
+💬 A, B, C या D? पहले comment, फिर video 👇
+📌 SAVE करो, exam से पहले revision में काम आएगा
+🚀 SHARE करो अपने class group में
+🔔 FOLLOW करो Puneet and Bhanu Study Circle को, रोज़ ऐसे important questions के लिए
+
+#class10maths #quadraticequations #cbseclass10 #mathsmcq #boardexam
+
+Extra hashtags to swap in: #discriminant #realroots #ncertmaths #class10boards #mathstricks #studyreels
+
+=== YOUTUBE SHORTS TITLE (pick one) ===
+1. No Real Roots का सीन 🤨 Quadratic Equations MCQ | Class 10 #shorts
+2. D < 0 वाला hot question 🔥 99% गलत करते हैं | Class 10 #shorts
+
+=== YOUTUBE SHORTS DESCRIPTION ===
+If no roots of the equation x² − px + 1 = 0 is real, then: (A) p > 2 (B) p < −2 (C) p = 2 (D) −2 < p < 2. Class 10 Quadratic Equations MCQ solved with the discriminant in Hindi + English.
+Answer: (D) −2 < p < 2 ✅
+Subscribe to Puneet and Bhanu Study Circle for more important questions 🔔
+#shorts #class10maths #quadraticequations #cbseclass10 #mathsmcq #boardexam
+
+=== PINNED COMMENT ===
+D > 0 → 2 distinct real roots
+D = 0 → equal roots
+D < 0 → no real roots ✅ Screenshot ले लो 📸 आपका answer क्या था? 👇

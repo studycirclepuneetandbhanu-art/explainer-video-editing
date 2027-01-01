@@ -3,3 +3,4 @@ scipy
 opencv-python-headless
 mediapipe
 sherpa-onnx
+numba

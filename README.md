@@ -3,15 +3,32 @@
 Edits a phone-recorded maths explainer into a 1080x1920 Reel / Short: silence cuts, 1.5x speed,
 board clean-up, lighting, Hindi-English captions, motion graphics, music and sound effects.
 
-First video: Class 10 Statistics, missing frequencies (f₁ = 34, f₂ = 20).
+`engine/` is the reusable version and `videos/NN_name/spec.py` holds one video's captions, zooms and graphics.
+`edit/` is the original one-off for the first video: Class 10 Statistics, missing frequencies (f₁ = 34, f₂ = 20).
 
 ## Finished files (`output/`)
 - `missing_frequency_reel_66MB.mp4`: the reel, compressed to fit GitHub's 100 MB limit
 - `description_hashtags.txt`: caption, titles, hashtags and pinned comment
 
-The original footage and the full-quality 127 MB export are not in the repository. Keep your own copies.
+- `NN_name_description.txt`: caption, hashtags, titles and pinned comment for each of the 10 later videos
 
-## Rebuild
+The ten later reels are not stored here because of their size. The original footage and the full-quality 127 MB export are not in the repository. Keep your own copies.
+
+## Rebuild one of the 10 videos
+Put the original at `videos/NN_name/src.mov` and its audio at `a48.wav` (`ffmpeg -i src.mov -ac 1 -ar 48000 a48.wav`).
+Run `edit/setup.sh` once and copy its `dl/` and `fonts/` folders into `engine/`, then:
+
+```bash
+bash engine/build.sh videos/03_lcm_hcf output/03_lcm_hcf.mp4 4
+bash engine/check.sh output/03_lcm_hcf.mp4 /tmp/sheet.jpg
+```
+
+In `spec.py`, `C` is the caption text per spoken section (leave a number out to cut it), `SHOTS` the zooms,
+`gfx` the stickers and cards. Set `SPEED=1.5` for faster playback. `python videos/descriptions.py` rewrites the descriptions.
+
+The on-screen "Board correction" in video 03 (b = ky) is there on purpose.
+
+## Rebuild the first video
 Put the original video at `edit/src.mov`, install `requirements.txt`, then:
 
 ```bash
