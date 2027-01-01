@@ -9,6 +9,7 @@ from mediapipe.tasks.python import vision,BaseOptions
 import spec
 ENG=os.path.dirname(os.path.abspath(__file__))
 Y0,H=spec.Y0,spec.H; Y1=Y0+H; W=1080; BADGE=getattr(spec,'BADGE',None)
+TINT,LIFT,BLK=getattr(spec,'TEACHER',((1,1,1),.52,0))   # teacher: B,G,R balance, face light, black point
 class Seg:
     def __init__(s):
         s.m=vision.ImageSegmenter.create_from_options(vision.ImageSegmenterOptions(base_options=BaseOptions(model_asset_path=ENG+'/dl/selfie.tflite'),output_confidence_masks=True,output_category_mask=False)); s.p=None
@@ -21,12 +22,12 @@ class Seg:
 yy,xx=np.mgrid[0:H//8,0:W//8].astype(np.float32); yy/=H//8; xx/=W//8
 B=np.stack([np.ones_like(xx),xx,yy,xx*xx,yy*yy,xx*yy],-1)
 @njit(fastmath=True,cache=True)
-def pixels(f,gain,m,wb,g,badge,fill):
+def pixels(f,gain,m,wb,g,badge,fill,blk,tint):
     """board: flat white light + deeper ink. teacher: soft key light in the shot's own hue."""
-    h,w,_=f.shape;o=np.empty((h,w,3),np.float32);one=np.float32(1);i=np.float32(1/255.)
+    h,W_,_=f.shape;o=np.empty((h,W_,3),np.float32);one=np.float32(1);i=np.float32(1/255.)
     a5=np.float32(.05);p9=np.float32(.9);p75=np.float32(.75);p2=np.float32(.2);s4=np.float32(1.04)
     for y in range(h):
-        for x in range(w):
+        for x in range(W_):
             M=m[y,x];c0,c1,c2=f[y,x,0]*i,f[y,x,1]*i,f[y,x,2]*i;r0=r1=r2=np.float32(0)
             if M<.999:
                 inb=badge[0]<=x<badge[2] and badge[1]<=y<badge[3]
@@ -39,7 +40,8 @@ def pixels(f,gain,m,wb,g,badge,fill):
                     elif c==1:r1=b
                     else:r2=b
             if M>.001:
-                t0,t1,t2=min(one,c0*wb[0]),min(one,c1*wb[1]),min(one,c2*wb[2])
+                w=min(one,max(np.float32(0),(c2-c0)/max(c2,a5)*4-np.float32(.4)));n0,n1,n2=one+(tint[0]-one)*w,one+(tint[1]-one)*w,one+(tint[2]-one)*w   # tint skin only
+                t0,t1,t2=min(one,max(np.float32(0),(c0-blk)/(one-blk))*wb[0]*n0),min(one,max(np.float32(0),(c1-blk)/(one-blk))*wb[1]*n1),min(one,max(np.float32(0),(c2-blk)/(one-blk))*wb[2]*n2)
                 l=np.float32(.114)*t0+np.float32(.587)*t1+np.float32(.299)*t2
                 q=min(one,max(np.float32(0),(l-np.float32(.07))/np.float32(.28)));q=q*q*(3-2*q)
                 k=min(np.float32(2.6),(l+g*l*(one-l)*q+a5*l*(one-l))/max(l,np.float32(.012)))
@@ -81,7 +83,7 @@ class Grade:
             if m[q].max()<.05:
                 v=np.minimum(f[q].astype(np.float32)/255*gain[q],1);v=np.where(v>=.9,.9+(v-.9)*.75,v);v=v-.2*v*(1-v)**2
                 fill[q[0]]=cv2.GaussianBlur(np.median(v,1)[:,None].astype(np.float32),(1,15),5).reshape(-1,3)
-        return pixels(f,gain,m.astype(np.float32),wb,np.float32(.52 if front else .36),b,fill)
+        return pixels(f,gain,m.astype(np.float32),wb,np.float32(LIFT if front else .36),b,fill,np.float32(BLK),np.array(TINT,np.float32))
 def sharp(u,amt=.55):
     b=cv2.GaussianBlur(u,(9,9),1.6);h,w=u.shape[:2]
     b2=cv2.resize(cv2.GaussianBlur(cv2.resize(u,(w//6,h//6),interpolation=cv2.INTER_AREA),(0,0),2),(w,h))

@@ -2,8 +2,8 @@
 import json
 from plan import m,N,FPS,spec,caps
 from cam import cam
-from fmt import F45,HD,V,FH,S,LOW,TOP,LST,LBIG
-L=[];SF=[];conf=[];steps=[]
+from fmt import F45,IG,HD,V,FH,S,LOW,TOP,LST,LBIG
+L=[];SF=[];conf=[];steps=[];fl=[]
 OFF=spec.Y0
 G='#00E0A4';Y='#FFD60A'
 def sf(t,k,g=1,raw=0):SF.append([t if raw else m(t),k,g])
@@ -33,14 +33,19 @@ def step(t,n,txt):
     if n:sf(t,'whoosh',.5)
 def whoosh(*ts):
     for t in ts:sf(t,'whoosh',.45)
+def flash(*ts):
+    """light sweep + whoosh on a scene change"""
+    for t in ts:fl.append(m(t));sf(t,'whoosh',.6)
 def follow(a,tap,wish=None,wa=None):
     T=m(tap)
-    L.append(dict(cls='follow',html='<img class=av src=logo.png><div class=ft><b>Puneet and Bhanu<br>Study Circle</b><span>ऐसे और questions के लिए</span></div><div class=btn><span class=b1>Follow</span><span class=b2>Following ✓</span></div><div class=bell>🔔</div><div class=hand>👆</div>',x=540,y=HD+V-84 if F45 else LOW+30,a=m(a),b=N/FPS+1,anim='rise',rot=0,tap=T))
+    L.append(dict(cls='follow',html='<img class=av src=logo.png><div class=ft><b>Puneet and Bhanu<br>Study Circle</b><span>ऐसे और questions के लिए</span></div><div class=btn><span class=b1>Follow</span><span class=b2>Following ✓</span></div><div class=bell>🔔</div><div class=hand>👆</div>',x=540,y=HD+V-84 if F45 else HD+V-130 if IG else LOW+30,a=m(a),b=N/FPS+1,anim='rise',rot=0,tap=T))
     sf(a,'whoosh');sf(T,'click',1.2,1);sf(T+.12,'chime2',1,1)
     if wish:el('note xl',wish,540,TOP,wa,1e9,'drop',s='pop');L[-1]['b']=N/FPS+1;burst(wa+.3,540,LOW-60)
 def save():
-    ns=max(s[1] for s in steps if s[1]<90)
-    json.dump(dict(L=L,conf=conf,caps=caps,steps=steps,ns=ns,title=spec.TITLE,VH=V,HD=HD,FH=FH,S=S,cam=[cam(i/FPS) for i in range(N)],N=N),open('gfx.json','w'),ensure_ascii=False)
+    if IG:
+        for c in caps:c[2]=c[2].replace(' − ','\u00a0−\u00a0')      # keep maths on one line
+    ns=max([s[1] for s in steps if s[1]<90] or [0])
+    json.dump(dict(L=L,conf=conf,caps=caps,steps=steps,ns=ns,title=spec.TITLEIG if IG else spec.TITLE,IG=IG,fl=fl,VH=V,HD=HD,FH=FH,S=S,cam=[cam(i/FPS) for i in range(N)],N=N),open('gfx.json','w'),ensure_ascii=False)
     json.dump(SF,open('sfx.json','w'))
 if __name__=='__main__':
-    import kit;spec.gfx(kit);kit.save()
+    import kit;(spec.gfxig if IG else spec.gfx)(kit);kit.save()

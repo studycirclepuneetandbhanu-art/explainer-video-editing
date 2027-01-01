@@ -25,6 +25,10 @@ bash engine/check.sh output/03_lcm_hcf.mp4 /tmp/sheet.jpg
 
 For a 1080x1350 (4:5) version put `FMT=45` in front of the build command; its camera moves are `SHOTS45` in `spec.py` (videos 06-10 have them).
 
+For the clean Instagram layout put `FMT=IG` in front: 1080x1920, tagline centred on top of the picture, no logo, no progress bar,
+captions right under the picture, and black space where Instagram shows the channel name. It needs `TITLEIG`, `SHOTSIG` and `gfxig`
+in `spec.py` (video 06 has them).
+
 In `spec.py`, `C` is the caption text per spoken section (leave a number out to cut it), `SHOTS` the zooms,
 `gfx` the stickers and cards. Set `SPEED=1.5` for faster playback. `python videos/descriptions.py` rewrites the descriptions.
 
