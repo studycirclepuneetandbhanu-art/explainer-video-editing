@@ -30,7 +30,7 @@ captions right under the picture, and black space where Instagram shows the chan
 in `spec.py` (video 06 has them).
 
 In `spec.py`, `C` is the caption text per spoken section (leave a number out to cut it), `SHOTS` the zooms,
-`gfx` the stickers and cards. Set `SPEED=1.5` for faster playback. `python videos/descriptions.py` rewrites the descriptions.
+`gfx` the stickers and cards. Set `SPEED=1.5` for faster playback, `MUSIC=None` for no background music. `python videos/descriptions.py` rewrites the descriptions.
 
 The on-screen "Board correction" in video 03 (b = ky) is there on purpose.
 

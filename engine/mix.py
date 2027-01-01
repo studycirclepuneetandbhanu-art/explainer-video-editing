@@ -2,7 +2,7 @@ import json,numpy as np,subprocess
 from audio_io import rd,wr,SR
 from scipy.signal import butter,sosfilt
 P=json.load(open('plan.json'));D=P['N']/30;n=int(D*SR)+SR;rng=np.random.default_rng(4)
-import sys,os;sys.path.insert(0,os.getcwd());import spec;MU=getattr(spec,'MUSIC',(100,0))
+import sys,os;sys.path.insert(0,os.getcwd());import spec;MU=getattr(spec,'MUSIC',(100,0));NOMUSIC=MU is None;MU=MU or (100,0)   # MUSIC=None: voice and effects only
 bp=lambda x,a,b:sosfilt(butter(2,[a,b],'band',fs=SR,output='sos'),x)
 lp=lambda x,a:sosfilt(butter(2,a,'low',fs=SR,output='sos'),x); hp=lambda x,a:sosfilt(butter(2,a,'high',fs=SR,output='sos'),x)
 T=lambda d:np.arange(int(d*SR))/SR
@@ -61,9 +61,9 @@ for t,k,g in sorted(json.load(open('sfx.json'))):
 v=rd('voice.wav');v=np.pad(v,(0,max(0,n-len(v))))[:n]
 env=np.sqrt(np.convolve(v**2,np.ones(4800)/4800,'same'));duck=1-.62*np.clip(env/.06,0,1);duck=np.convolve(duck,np.hanning(9600)/np.hanning(9600).sum(),'same')
 t=np.arange(n)/SR;fade=np.minimum(1,t/.15)*np.clip((D-t)/1.0,0,1)
-vr=np.sqrt((v[np.abs(v)>.02]**2).mean());M*=vr*10**(-11/20)/np.sqrt((M**2).mean())
+vr=np.sqrt((v[np.abs(v)>.02]**2).mean());M*=vr*10**(-11/20)/np.sqrt((M**2).mean())*(not NOMUSIC)
 mix=np.stack([v,v])+M*duck*fade+X*.75*np.clip((D-t)/.15,0,1)
 mix=mix[:,:int(D*SR)];mix/=max(1,np.abs(mix).max())/.97
 wr('mix.wav',mix.T)
-mm=(M*duck*fade)[0];sp=env>.06;print('voice rms',20*np.log10(vr),'music under voice',20*np.log10(np.sqrt((mm[sp]**2).mean())))
+mm=(M*duck*fade)[0];sp=env>.06;print('voice rms',20*np.log10(vr),'music under voice','none' if NOMUSIC else 20*np.log10(np.sqrt((mm[sp]**2).mean())))
 subprocess.run(['ffmpeg','-v','error','-y','-i','mix.wav','-af','loudnorm=I=-14:TP=-1.2:LRA=7,alimiter=limit=0.87:level=0','-ar','48000','final.wav'],check=True)
