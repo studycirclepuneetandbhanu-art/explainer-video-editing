@@ -22,7 +22,7 @@ python gfx.py       # graphics and sound cues
 python audio.py     # voice clean-up
 python mix.py       # music, effects, loudness
 for k in 0 1 2; do python render.py $k 3 & done; wait
-NODE_PATH=$(npm root -g) node shot.js ov part 0 1
+NODE_PATH=$(npm root -g) node shot.js ov part 0 1   # or split it: part 0 4 ... part 3 4
 bash finish.sh      # writes output/missing_frequency_reel.mp4
 ```
 
@@ -31,7 +31,7 @@ bash finish.sh      # writes output/missing_frequency_reel.mp4
 |---|---|
 | `edit/plan.py` | caption text, dropped sections, speed |
 | `edit/gfx.py` | stickers, equation cards, highlights, follow sticker, sound cues |
-| `edit/ov.html` | look of the graphics, title, logo |
+| `edit/ov.html` | look of the graphics, title, channel name (logo is `edit/logo.png`) |
 | `edit/cam.py` | zooms and camera moves |
 | `edit/grade.py` | lighting, colour, sharpness |
 | `edit/mix.py` | music and sound effects |

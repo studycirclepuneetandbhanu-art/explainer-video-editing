@@ -67,7 +67,7 @@ el('st y','खेल खतम, marks पक्के! 🎯💯',540,500,174.9,1
 # follow
 tap=m(178.6)
 end=(N/FPS)
-L.append(dict(cls='follow',html='<div class=av>Σ</div><div class=ft><b>ऐसे और questions चाहिए?</b><span>Class 10 Maths • Boards prep</span></div><div class=btn><span class=b1>Follow</span><span class=b2>Following ✓</span></div><div class=bell>🔔</div><div class=hand>👆</div>',x=540,y=1290,a=m(177.0),b=end+1,anim='rise',rot=0,tap=tap))
+L.append(dict(cls='follow',html='<img class=av src=logo.png><div class=ft><b>Puneet and Bhanu<br>Study Circle</b><span>ऐसे और questions के लिए</span></div><div class=btn><span class=b1>Follow</span><span class=b2>Following ✓</span></div><div class=bell>🔔</div><div class=hand>👆</div>',x=540,y=1290,a=m(177.0),b=end+1,anim='rise',rot=0,tap=tap))
 sf(m(177.0),'whoosh');sf(tap,'click',1.2);sf(tap+.12,'chime2',1)
 el('note xl','✨ <b>All the best</b> &nbsp;•&nbsp; Happy New Year 🎉',540,TOP,180,190,'drop',s='pop')
 conf=[[m(4.75),540,1290],[m(133.1),540,300],[m(174.5),540,500],[m(180.9),540,1290]]

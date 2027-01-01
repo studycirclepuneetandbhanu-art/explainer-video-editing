@@ -24,3 +24,4 @@ edit/vad.onnx
 .venv/
 node_modules/
 __pycache__/
+edit/preview.jpg
